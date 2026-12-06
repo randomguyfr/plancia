@@ -31,7 +31,8 @@ export class Archive {
   }
 
   async load() {
-    try { this.list = await api.list(); } catch { this.list = []; toast('offline', 'Server non raggiungibile'); }
+    try { this.list = await api.list(); }
+    catch (e) { this.list = []; toast('offline', e && e.message && !/fetch/i.test(e.message) ? e.message : 'Server non raggiungibile'); }
     this.renderGrid();
   }
 

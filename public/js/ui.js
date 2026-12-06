@@ -81,7 +81,7 @@ export function toast(ic, msg) {
   const t = h('div', { class: 'toast', html: icon(ic, 16) }, msg ? h('span', {}, msg) : null);
   document.body.append(t);
   requestAnimationFrame(() => t.classList.add('on'));
-  setTimeout(() => { t.classList.remove('on'); setTimeout(() => t.remove(), 250); }, 1600);
+  setTimeout(() => { t.classList.remove('on'); setTimeout(() => t.remove(), 250); }, msg && msg.length > 30 ? 4500 : 1600);
 }
 
 export function pickFiles(accept, multiple = true) {
